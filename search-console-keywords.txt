@@ -1,0 +1,53 @@
+PATHARYA VILLAGE: SEARCH KEYWORDS AND GOOGLE SEARCH CONSOLE GUIDE
+Site: https://itzprakash910.github.io/patharya.info/
+Keep this file for your own use. Do NOT upload it to the website repository.
+
+A. PRIMARY KEYWORDS (check every week)
+- patharya village
+- patharya rajnagar chhatarpur
+- patharya pin code 471625
+- bila gram panchayat
+- पथरया
+- patharya population census 2011
+- villages near patharya
+
+B. LONG-TAIL KEYWORDS (content ideas)
+- patharya village map distance from chhatarpur
+- patharya post office rajnagar
+- rajnagar vidhan sabha khajuraho lok sabha
+- patharya sarpanch list
+- patharya near khajuraho
+- पथरया गाँव जनसंख्या
+
+C. CUSTOM REGEX FOR SEARCH CONSOLE
+
+1. Include: this village only (Query > Custom (regex) > Includes)
+patharya|patharia|pathariya|पथरया|पथरिया
+
+2. Exclude: other villages with similar names (Query > Custom (regex) > Excludes)
+damoh|sehore|jabalpur|rajgarh|470666
+
+3. Village information queries
+population|census|जनसंख्या|pin ?code|पिन ?कोड|471625|distance|map|दूरी|नक्शा
+
+4. Panchayat and office queries
+panchayat|पंचायत|sarpanch|सरपंच|sachiv|सचिव|nrega|grant list|work report
+
+5. Nearby places and constituencies
+khajuraho|chhatarpur|rajnagar|खजुराहो|छतरपुर|राजनगर|vidhan sabha|lok sabha
+
+6. Own brand (optional)
+omprakash|itzprakash|heyomii|presethub|crezy
+
+D. HOW TO USE
+1. Open Search Console > Performance > Search results.
+2. Click Add filter > Query > Custom (regex). Paste regex 1 under Includes and regex 2 under Excludes.
+3. Use regex 3, 4 and 5 one at a time to see which kinds of questions bring clicks.
+4. Compare the last 3 months with the previous 3 months.
+5. Submit the sitemap under Sitemaps: https://itzprakash910.github.io/patharya.info/sitemap.xml
+6. After each content update, open URL Inspection for the homepage and click Request indexing.
+
+E. TIPS
+- Keep one main keyword in each section heading.
+- Update the "Last updated" date in the footer after each content change.
+- Check Hindi queries separately, because they can show different results.
