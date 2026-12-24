@@ -1,0 +1,2 @@
+# patharya.info
+District chhatarpur. 
