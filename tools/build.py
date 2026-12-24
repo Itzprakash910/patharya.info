@@ -569,33 +569,32 @@ def page(lg):
         f'<details><summary>{q}</summary><p>{a}</p></details>' for q, a in faq) + '</div>'
 
     # ----- footer -----
-    def sl(url, icon, label):
-        return (f'<li><a href="{url}" target="_blank" rel="noopener noreferrer">'
-                f'{ic(icon)}{label}</a></li>')
-    connect = (sl(SOCIAL['instagram'], 'instagram', 'Instagram') + sl(SOCIAL['facebook'], 'facebook', 'Facebook')
-               + sl(SOCIAL['github'], 'code', 'GitHub') + sl(SOCIAL['telegram'], 'send', 'Telegram'))
-    websites = sl(SOCIAL['portfolio'], 'user', t('portfolio')) + sl(SOCIAL['presethub'], 'globe', 'PresetHub')
-    footer = f'''<footer class="site-footer">
+    avatar_path = "creator-avatar.jpg" if code == "en" else "../creator-avatar.jpg"
+    if code == "hi":
+        creator_kicker, creator_button, creator_desc = "डिज़ाइन और विकास", "निर्माता के बारे में", "स्वतंत्र क्रिएटर · डिजिटल प्रोजेक्ट और वेब अनुभव"
+    elif code == "hi-Latn":
+        creator_kicker, creator_button, creator_desc = "Design & development", "Creator ke baare mein", "Independent creator · Digital projects aur web experiences"
+    else:
+        creator_kicker, creator_button, creator_desc = "Designed & developed by", "About the Creator", "Independent creator · Digital projects & web experiences"
+    socials = ''.join(f'<a href="{url}" target="_blank" rel="noopener noreferrer">{label}</a>' for url, label in [
+        (SOCIAL['instagram'], 'Instagram'), (SOCIAL['facebook'], 'Facebook'),
+        (SOCIAL['github'], 'GitHub'), (SOCIAL['telegram'], 'Telegram'),
+        (SOCIAL['presethub'], 'PresetHub')])
+    footer = f"""<footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-about">
       <p class="footer-title">{t("ft_title")}</p>
-      <p>{t("ft_disc")}</p>
-      <p class="created">{t("created")} <strong>{OWNER}</strong></p>
+      <p class="footer-note">{t("ft_disc")}</p>
       <p class="updated">{t("updated")}: <time datetime="2026-12-24">{t("updated_date")}</time></p>
     </div>
-    <div class="footer-links">
-      <div>
-        <p class="footer-title">{t("connect")}</p>
-        <ul class="social">{connect}</ul>
-      </div>
-      <div>
-        <p class="footer-title">{t("websites")}</p>
-        <ul class="social">{websites}</ul>
-      </div>
-    </div>
+    <section class="creator-card" aria-label="Website creator">
+      <img class="creator-avatar" src="{avatar_path}" alt="{OWNER}" width="88" height="88" loading="lazy">
+      <div class="creator-copy"><span class="creator-kicker">{creator_kicker}</span><h2>{OWNER}</h2><p>{creator_desc}</p><a class="creator-button" href="{SOCIAL['portfolio']}" target="_blank" rel="noopener noreferrer">{creator_button} <span aria-hidden="true">&#8599;</span></a></div>
+    </section>
+    <div class="footer-socials" aria-label="Connect with the creator">{socials}</div>
   </div>
-  <div class="wrap footnote"><p>&copy; 2026 {OWNER}. <a href="#top">{t("top")}</a></p></div>
-</footer>'''
+  <div class="wrap footnote"><p>&copy; 2026 {OWNER} · {t("ft_title")}</p><a href="#top">{t("top")} &#8593;</a></div>
+</footer>"""
 
     body = f'''<body id="top">
 {SPRITE}
