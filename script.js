@@ -1,8 +1,8 @@
 (function () {
   var root = document.documentElement;
+  var THEMES = ['auto', 'light', 'dark'];
 
   // Office-bearer data. Fill in names only after they are confirmed from the Gram Panchayat office.
-  // Empty fields show "Pending". Put the office phone in `phone` to make it tappable.
   var PANCHAYAT = {
     office: { phone: '' },
     terms: [
@@ -15,6 +15,10 @@
     ]
   };
 
+  function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+  function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+  // ----- Panchayat table -----
   function renderPanchayat() {
     var tbody = document.getElementById('terms-body');
     if (tbody) {
@@ -41,7 +45,6 @@
         tbody.appendChild(tr);
       });
     }
-
     var lineEl = document.getElementById('office-line');
     if (lineEl && PANCHAYAT.office.phone) {
       var a = document.createElement('a');
@@ -53,83 +56,97 @@
   }
   renderPanchayat();
 
-  // Theme and colour choices, remembered on this device
-  function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
-  function load(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-
+  // ----- Theme (auto, light, dark) -----
   function applyTheme(value) {
     if (value === 'light' || value === 'dark') root.setAttribute('data-theme', value);
     else root.removeAttribute('data-theme');
   }
-  function applyPalette(value) { root.setAttribute('data-palette', value || 'neem'); }
-
-  var themeSel = document.getElementById('theme-select');
-  var paletteSel = document.getElementById('palette-select');
+  function markTheme(value) {
+    document.querySelectorAll('[data-theme-set]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-set') === value));
+    });
+    document.querySelectorAll('[data-theme-cycle]').forEach(function (btn) {
+      btn.setAttribute('data-state', value);
+    });
+  }
+  function setTheme(value) {
+    applyTheme(value);
+    store('pv-theme', value);
+    markTheme(value);
+  }
   var savedTheme = load('pv-theme') || 'auto';
+  setTheme(savedTheme);
+  document.querySelectorAll('[data-theme-set]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setTheme(btn.getAttribute('data-theme-set')); });
+  });
+  document.querySelectorAll('[data-theme-cycle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var current = load('pv-theme') || 'auto';
+      setTheme(THEMES[(THEMES.indexOf(current) + 1) % THEMES.length]);
+    });
+  });
+
+  // ----- Colour palette -----
+  function applyPalette(value) { root.setAttribute('data-palette', value || 'neem'); }
+  function markPalette(value) {
+    document.querySelectorAll('[data-palette-set]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(btn.getAttribute('data-palette-set') === value));
+    });
+  }
+  function setPalette(value) {
+    applyPalette(value);
+    store('pv-palette', value);
+    markPalette(value);
+  }
   var savedPalette = load('pv-palette') || 'neem';
-  if (themeSel) {
-    themeSel.value = savedTheme;
-    themeSel.addEventListener('change', function () {
-      applyTheme(themeSel.value);
-      store('pv-theme', themeSel.value);
-    });
-  }
-  if (paletteSel) {
-    paletteSel.value = savedPalette;
-    paletteSel.addEventListener('change', function () {
-      applyPalette(paletteSel.value);
-      store('pv-palette', paletteSel.value);
-    });
-  }
-  applyTheme(savedTheme);
-  applyPalette(savedPalette);
+  setPalette(savedPalette);
+  document.querySelectorAll('[data-palette-set]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setPalette(btn.getAttribute('data-palette-set')); });
+  });
 
-  // Language: remember the choice; on the first visit only, follow the saved or browser language
-  var langSel = document.getElementById('lang-select');
-  if (langSel) {
-    langSel.addEventListener('change', function () {
-      var opt = langSel.options[langSel.selectedIndex];
-      store('pv-lang', opt.getAttribute('data-code'));
+  // ----- Language: remember the choice; on the first visit only, follow the saved or browser language -----
+  document.querySelectorAll('.lang-seg a[data-code]').forEach(function (link) {
+    link.addEventListener('click', function () {
+      store('pv-lang', link.getAttribute('data-code'));
       try { sessionStorage.setItem('pv-manual', '1'); } catch (e) {}
-      window.location.href = opt.value;
     });
-
-    var current = root.getAttribute('data-page-lang');
-    var browserHindi = (navigator.language || '').toLowerCase().indexOf('hi') === 0;
-    var pref = load('pv-lang') || (browserHindi ? 'hi' : null);
-    var manual = null;
-    try { manual = sessionStorage.getItem('pv-manual'); } catch (e) {}
-    if (pref && pref !== current && !manual) {
-      var target = langSel.querySelector('option[data-code="' + pref + '"]');
-      if (target) window.location.replace(target.value);
-    }
+  });
+  var current = root.getAttribute('data-page-lang');
+  var browserHindi = (navigator.language || '').toLowerCase().indexOf('hi') === 0;
+  var pref = load('pv-lang') || (browserHindi ? 'hi' : null);
+  var manual = null;
+  try { manual = sessionStorage.getItem('pv-manual'); } catch (e) {}
+  if (pref && pref !== current && !manual) {
+    var target = document.querySelector('.lang-seg a[data-code="' + pref + '"]');
+    if (target) window.location.replace(target.getAttribute('href'));
   }
 
-  // Mobile menu
+  // ----- Mobile menu -----
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
+  function closeMenu() {
+    if (!nav || !toggle) return;
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
   if (toggle && nav) {
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(open));
     });
     nav.addEventListener('click', function (event) {
-      if (event.target.tagName === 'A' && nav.classList.contains('is-open')) {
-        nav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
-      }
+      if (event.target.tagName === 'A') closeMenu();
     });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && nav.classList.contains('is-open')) {
-        nav.classList.remove('is-open');
-        toggle.setAttribute('aria-expanded', 'false');
+        closeMenu();
         toggle.focus();
       }
     });
   }
 
-  // Highlight the section currently in view
-  var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+  // ----- Highlight the section in view -----
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   var sections = links.map(function (link) { return document.querySelector(link.getAttribute('href')); })
     .filter(Boolean);
   if ('IntersectionObserver' in window && sections.length) {
@@ -145,7 +162,7 @@
     sections.forEach(function (section) { observer.observe(section); });
   }
 
-  // Offline support: register the service worker from the site root, whatever language page is open
+  // ----- Offline support: service worker from the site root -----
   if ('serviceWorker' in navigator) {
     var src = document.querySelector('script[src$="script.js"]');
     var base = src ? new URL('.', src.src) : new URL('./', location.href);
