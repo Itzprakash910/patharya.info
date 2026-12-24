@@ -135,8 +135,15 @@
       toggle.setAttribute('aria-expanded', String(open));
     });
     nav.addEventListener('click', function (event) {
-      if (event.target.tagName === 'A') closeMenu();
+      if (event.target.closest('a')) closeMenu();
     });
+    document.addEventListener('click', function (event) {
+      if (nav.classList.contains('is-open') &&
+          !nav.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+    });
+    window.addEventListener('resize', function () {
+      if (window.matchMedia('(min-width: 960px)').matches) closeMenu();
+    }, { passive: true });
     document.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && nav.classList.contains('is-open')) {
         closeMenu();
