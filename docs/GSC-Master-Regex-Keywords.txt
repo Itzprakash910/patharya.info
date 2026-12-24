@@ -1,0 +1,181 @@
+PATHARYA.INFO — CONSOLIDATED GOOGLE SEARCH CONSOLE QUERY FILTER + KEYWORD PLAN
+Site: https://itzprakash910.github.io/patharya.info/
+Updated: 24 December 2026
+
+============================================================
+1. ONE MASTER QUERY FILTER (RECOMMENDED)
+============================================================
+GSC path: Performance > Search results > + New > Query > Custom (regex)
+Match type: Matches regex
+
+Paste this single expression:
+(?i)(patharya|patharia|pathariya|pathraya|pathriya|pathreya|pathr(i|e)ya|पथरया|पथरिया|patharya village|patharya gaon|patharya gram panchayat|bila gram panchayat|बीला ग्राम पंचायत|पथरया गाँव|पथरया गांव|पथरिया गाँव|पथरिया गांव|पथरया राजनगर|पथरया छतरपुर|पथरया मध्य प्रदेश|पथरिया राजनगर|पथरिया छतरपुर|पथरया जनसंख्या|पथरिया जनसंख्या|पथरया पिन कोड|पथरिया पिन कोड|पथरया डाकघर|पथरिया डाकघर|पथरया नक्शा|पथरिया नक्शा|पथरया लोकेशन|पथरिया लोकेशन|पथरया से खजुराहो|पथरिया से खजुराहो|पथरया के आसपास|पथरिया के आसपास|patharya population|patharya census|patharya pin ?code|patharya post office|patharya map|patharya location|patharya distance|patharya to khajuraho|villages near patharya|near patharya|patharya facilities|patharya services|patharya panchayat|patharya sarpanch|patharya rajnagar|patharya chhatarpur|patharya madhya pradesh|patharya 471625|bila gram panchayat patharya|बीला ग्राम पंचायत पथरया|बीला ग्राम पंचायत पथरिया)
+
+This consolidates village-name variants, Hindi spellings, Hinglish/English
+phrases, location, population/Census, PIN/post office, Panchayat, nearby
+places, map/distance and facilities into one Patharya-focused filter.
+
+Why it is focused: generic words such as “school”, “population”, “map”,
+“hospital” or “Jabalpur” alone are too broad and can mix unrelated searches.
+The master filter therefore pairs intent phrases with Patharya or its known
+local name variants. Search Console only reports queries for which the site
+received impressions; it does not create or target rankings by itself.
+
+============================================================
+2. OPTIONAL SEPARATE FILTERS (USE ONLY WHEN ANALYSING A SUBTOPIC)
+============================================================
+Core village identity:
+(?i)(patharya|patharia|pathariya|pathraya|pathriya|pathreya|pathr(i|e)ya|पथरया|पथरिया)
+
+Location / administrative:
+(?i)(patharya|patharia|पथरया|पथरिया).*(rajnagar|chhatarpur|chatarpur|madhya pradesh|राजनगर|छतरपुर|मध्य प्रदेश)|(rajnagar|chhatarpur|chatarpur|राजनगर|छतरपुर).*(patharya|patharia|पथरया|पथरिया)
+
+Population / Census:
+(?i)(patharya|patharia|पथरया|पथरिया).*(population|census|2011|जनसंख्या|जनगणना|आबादी)|(population|census|2011|जनसंख्या|जनगणना|आबादी).*(patharya|patharia|पथरया|पथरिया)
+
+PIN / Post Office:
+(?i)(patharya|patharia|पथरया|पथरिया).*(pin ?code|pincode|postal ?code|post office|dak ?ghar|डाकघर|पिन ?कोड|471625)
+
+Panchayat / administration:
+(?i)(patharya|patharia|पथरया|पथरिया|bila|बीला).*(gram ?panchayat|panchayat|sarpanch|sachiv|secretary|ग्राम पंचायत|पंचायत|सरपंच|सचिव)
+
+Nearby places / transport:
+(?i)(patharya|patharia|पथरया|पथरिया).*(nearby|near |villages|aas.?pas|खजुराहो|khajuraho|distance|दूरी|पास के गांव|आस.?पास|गांव के पास)
+
+Map / route:
+(?i)(patharya|patharia|पथरया|पथरिया).*(map|location|direction|route|distance|how to reach|नक्शा|मानचित्र|लोकेशन|रास्ता|दूरी|कैसे पहुंचे)
+
+Facilities / services:
+(?i)(patharya|patharia|पथरया|पथरिया).*(school|hospital|health|bank|atm|transport|bus|railway|facility|facilities|सुविधा|स्कूल|अस्पताल|स्वास्थ्य|बैंक|बस|रेलवे)
+
+Brand / creator (separate from village traffic):
+(?i)(omprakash|itzprakash|heyomii|presethub|crezy_op)
+
+Optional unrelated-place exclusion (use cautiously, only after checking actual
+query rows; do not exclude broad terms like Jabalpur or Rajgarh alone):
+(?i)(patharya damoh|patharia damoh|patharya sehore|patharya rajgarh)
+
+NOTE: Google Search Console uses RE2 regex. The (?i) flag makes matching
+case-insensitive. These patterns are filters for analysing reported queries,
+not keyword submissions and not ranking instructions.
+
+============================================================
+3. KEYWORD / TOPIC TARGET LIST
+============================================================
+PRIMARY
+- Patharya village
+- Patharya village Rajnagar Chhatarpur
+- Patharya Rajnagar
+- Patharya Chhatarpur Madhya Pradesh
+- पथरया गाँव / पथरया गांव
+- पथरया गांव राजनगर छतरपुर
+- Patharya gaon ki jaankari
+
+LOCATION & IDENTITY
+- Patharya village location
+- Patharya village map
+- Patharya Rajnagar tehsil
+- Patharya Chhatarpur district
+- पथरया कहाँ है
+- पथरया लोकेशन नक्शा
+- WXX8+56R Patharya
+- Patharya coordinates 24.9479789 79.9655299
+
+POPULATION / CENSUS
+- Patharya population Census 2011
+- Patharya village population
+- पथरया जनसंख्या 2011
+- पथरया गाँव की आबादी
+
+PIN / POST
+- Patharya PIN code 471625
+- Patharya post office
+- पथरया पिन कोड
+- पथरया डाकघर
+
+PANCHAYAT / ADMINISTRATION
+- Bila Gram Panchayat Patharya
+- Patharya Gram Panchayat
+- Patharya sarpanch (only if current and verified details are published)
+- बीला ग्राम पंचायत पथरया
+- पथरया पंचायत जानकारी
+
+NEARBY / TRANSPORT / FACILITIES
+- villages near Patharya Rajnagar
+- Patharya to Khajuraho distance
+- Patharya near Chhatarpur
+- Patharya village facilities
+- पथरया के आसपास के गाँव
+- पथरया से खजुराहो दूरी
+- पथरया गाँव की सुविधाएँ
+
+CREATOR / BRAND (SEPARATE REPORT)
+- Omprakash Ahirwar
+- Itzprakash
+- Heyomii
+- PresetHub
+- Crezy_op
+
+============================================================
+4. PAGE FILTERS (GSC > PAGE > CUSTOM REGEX > MATCHES REGEX)
+============================================================
+All three language landing pages:
+^https://itzprakash910\.github\.io/patharya\.info/(hi/|hinglish/)?$
+
+English:
+^https://itzprakash910\.github\.io/patharya\.info/$
+Hindi:
+^https://itzprakash910\.github\.io/patharya\.info/hi/$
+Hinglish:
+^https://itzprakash910\.github\.io/patharya\.info/hinglish/$
+
+============================================================
+5. INDEXABLE URL INVENTORY
+============================================================
+https://itzprakash910.github.io/patharya.info/
+https://itzprakash910.github.io/patharya.info/hi/
+https://itzprakash910.github.io/patharya.info/hinglish/
+https://itzprakash910.github.io/patharya.info/sitemap.xml
+https://itzprakash910.github.io/patharya.info/robots.txt
+https://itzprakash910.github.io/patharya.info/llms.txt
+
+Only the three language landing pages are canonical HTML pages. In-page
+anchors (#about, #population, #nearby, #places, #services, #reach,
+#panchayat, #faq) are not separate pages and should not be submitted as URLs.
+
+============================================================
+6. TRACKING WORKFLOW
+============================================================
+1. Performance > Search results > choose last 3 months; compare previous period.
+2. Apply the Master Query regex above.
+3. Review Queries, Pages, Countries and Devices tabs.
+4. Compare English, Hindi and Hinglish using the Page filters above.
+5. Export query/page data monthly; improve pages with impressions but weak CTR.
+6. Use the optional subtopic filters to analyse a specific intent cluster.
+7. Do not add current office holders, distances, facilities or statistics unless
+   verified from reliable sources. Label Census 2011 values as historical.
+
+============================================================
+7. SEO / AEO / GEO / AIO / AI SEARCH REMINDERS
+============================================================
+- Use natural language headings and concise, directly useful answers.
+- Keep English, Hindi and Hinglish pages genuinely useful and correctly linked
+  with canonical and hreflang annotations.
+- Maintain accurate Organization/Person/Place/WebPage structured data only
+  where the page content supports it. Structured data must match visible text.
+- Keep sitemap, robots.txt, canonical URLs and internal links consistent.
+- Attribute factual information and show dates / historical context.
+- Avoid keyword stuffing and meta-keywords. Google does not use meta keywords
+  as a ranking shortcut.
+- AEO/GEO/AIO/AGO are strategy terms, not special ranking switches. No markup,
+  crawler allow-list or llms.txt guarantees indexing, AI citations or rankings.
+- Google Search Console query regex filters analyse queries; they do not submit
+  keywords to Google or directly improve ranking.
+
+Official references:
+Google Search Essentials: https://developers.google.com/search/docs/essentials
+Google AI features guidance: https://developers.google.com/search/docs/appearance/ai-features
+Google sitemap guide: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+OpenAI crawler guidance: https://developers.openai.com/api/docs/bots
+Anthropic crawler guidance: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+Perplexity crawler guidance: https://docs.perplexity.ai/docs/resources/perplexity-crawlers
