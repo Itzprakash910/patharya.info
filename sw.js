@@ -1,9 +1,11 @@
 // Patharya village guide: basic offline cache.
-// Change CACHE_NAME (for example to 'patharya-v3') after each update so visitors get the new files.
-const CACHE_NAME = 'patharya-v2';
+// Change CACHE_NAME (for example to 'patharya-v4') after each update so visitors get the new files.
+const CACHE_NAME = 'patharya-v3';
 const ASSETS = [
   './',
   './index.html',
+  './hi/index.html',
+  './hinglish/index.html',
   './style.css',
   './script.js',
   './manifest.webmanifest',

@@ -40,3 +40,9 @@ Population, land use, distances and services are based on Census 2011 and public
 ## Search
 
 Keyword ideas and Google Search Console regex filters are in `search-console-keywords.txt`, which is kept outside the website folder.
+
+## Languages, themes and mobile layout
+
+- Three language pages are generated from one source: `index.html` (English), `hi/index.html` (Hindi) and `hinglish/index.html` (Hinglish). Edit texts in `tools/build.py` and run `python3 tools/build.py` to rebuild all pages and `sitemap.xml`.
+- Visitors choose Theme (auto, light, dark) and Colour (neem, mustard, river blue) from the bar under the header. Choices are remembered on the device.
+- Phone layout: tables turn into stacked cards, bars stack under their labels, and the menu uses full-height touch targets of at least 44 px.
