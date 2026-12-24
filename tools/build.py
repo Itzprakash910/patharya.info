@@ -5,6 +5,7 @@ Run from the project folder:  python3 tools/build.py
 Edit the texts in T below, then run the command again. It rebuilds
 index.html, hi/index.html, hinglish/index.html and sitemap.xml."""
 import html as htmllib
+import datetime
 import json
 import os
 import posixpath
@@ -21,8 +22,12 @@ SOCIAL = {
     'portfolio': 'https://itzprakash910.github.io/',
     'presethub': 'https://presethub.site',
 }
-MAP_SRC = 'https://www.google.com/maps?q=Patharya+Rajnagar+Chhatarpur+Madhya+Pradesh+471625&output=embed'
-MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=Patharya+Rajnagar+Chhatarpur+Madhya+Pradesh'
+MAP_LAT = 24.9479789
+MAP_LON = 79.9655299
+MAP_PLUS_CODE = 'WXX8+56R'
+MAP_SRC = f'https://www.google.com/maps?q={MAP_LAT},{MAP_LON}&z=16&output=embed'
+MAP_LINK = 'https://www.google.com/maps/dir/?api=1&destination=24.9479789,79.9655299'
+MAP_SHORT_LINK = 'https://goo.gl/maps/E9FkGrxUEKcmK7nw6'
 
 LANGS = [
     {'code': 'en', 'file': 'index.html', 'lang': 'en', 'hreflang': 'en', 'locale': 'en_IN', 'url': SITE, 'label': 'English', 'short': 'EN'},
@@ -345,8 +350,13 @@ def page(lg):
         "@graph": [
             {"@type": "WebSite", "@id": SITE + "#website", "url": SITE, "name": t('site'),
              "inLanguage": lg['lang'], "author": {"@id": SITE + "#owner"}, "publisher": {"@id": SITE + "#owner"}},
+            {"@type": "WebPage", "@id": lg["url"] + "#webpage", "url": lg["url"],
+             "name": t("title"), "description": t("desc"), "inLanguage": lg["lang"],
+             "isPartOf": {"@id": SITE + "#website"}, "about": {"@id": SITE + "#place"},
+             "author": {"@id": SITE + "#owner"}, "publisher": {"@id": SITE + "#owner"}},
             {"@type": "Place", "@id": SITE + "#place", "name": "Patharya",
              "alternateName": ["Patharia", "Pathariya", "पथरया", "पथरिया"], "url": SITE,
+             "geo": {"@type": "GeoCoordinates", "latitude": 24.9479789, "longitude": 79.9655299},
              "address": {"@type": "PostalAddress", "addressLocality": "Patharya", "addressRegion": "Madhya Pradesh",
                          "postalCode": "471625", "addressCountry": "IN"},
              "containedInPlace": {"@type": "AdministrativeArea", "name": "Rajnagar Tehsil, Chhatarpur District"}},
@@ -545,7 +555,10 @@ def page(lg):
              + f'<p class="prose">{t("reach2")}</p>'
              + f'<iframe class="map" title="{t("map_title")}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" '
                f'src="{MAP_SRC}"></iframe>'
-             + f'<p class="prose"><a href="{MAP_LINK}" target="_blank" rel="noopener noreferrer">{t("open_map")}</a></p>')
+             + f'<p class="map-location"><strong>Plus Code:</strong> {MAP_PLUS_CODE} '
+               f'<span aria-label="Coordinates">24.9479789, 79.9655299</span></p>'
+             + f'<p class="prose map-actions"><a class="btn btn-primary" href="{MAP_LINK}" target="_blank" rel="noopener noreferrer">{t("open_map")}</a>'
+               f'<a class="btn btn-ghost" href="{MAP_SHORT_LINK}" target="_blank" rel="noopener noreferrer">Google Maps pin</a></p>')
 
     # ----- panchayat -----
     panch = (f'<p class="prose">{t("panch1")}</p>'
@@ -638,11 +651,11 @@ def main():
     for lg in LANGS:
         write(lg['file'], page(lg))
         print('built', lg['file'])
+    lastmod = datetime.date.today().isoformat()
     urls = ''.join(
         '  <url>\n'
         + ''.join(f'    <xhtml:link rel="alternate" hreflang="{x["hreflang"]}" href="{x["url"]}"/>\n' for x in LANGS)
-        + f'    <loc>{lg["url"]}</loc>\n    <lastmod>2026-12-24</lastmod>\n'
-          f'    <changefreq>monthly</changefreq>\n    <priority>{"1.0" if lg["code"] == "en" else "0.9"}</priority>\n  </url>\n'
+        + f'    <loc>{lg["url"]}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>\n'
         for lg in LANGS)
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
