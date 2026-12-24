@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://itzprakash910.github.io/patharya.info/sitemap.xml

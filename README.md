@@ -22,3 +22,9 @@ Open `script.js` and fill in the `PANCHAYAT` object: `sarpanch` and `sachiv` for
 ## Data sources
 
 Population, land use, distances and services are based on Census 2011 and public village records. Verify important details with the local office before relying on them.
+
+## SEO, social preview and footer
+
+- `og-image.png` (1200 x 630): preview image used by WhatsApp, Facebook, Telegram, X and other link previews. Keep the file name, or update the `og:image` and `twitter:image` URLs in `index.html`.
+- `robots.txt` and `sitemap.xml`: help search engines find the page. If you publish under a different URL, update the URLs in `index.html`, `robots.txt` and `sitemap.xml`.
+- Footer social links (Instagram, GitHub, Telegram, Website) are at the bottom of `index.html`. Edit the `href` values there to change them.
