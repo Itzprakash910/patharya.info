@@ -1,4 +1,45 @@
+# Public pages are available to search engines and AI answer/search crawlers.
 User-agent: *
+Allow: /
+
+# Google Search / AI Search
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Microsoft / Bing Search
+User-agent: Bingbot
+Allow: /
+
+# OpenAI: ChatGPT Search and user-initiated page fetches
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# OpenAI model-training crawler is kept separate from Search
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic: Claude Search and user-directed retrieval
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Anthropic model-training crawler is kept separate from Search
+User-agent: ClaudeBot
+Disallow: /
+
+# Perplexity Search and user-directed retrieval
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
 Allow: /
 
 Sitemap: https://itzprakash910.github.io/patharya.info/sitemap.xml

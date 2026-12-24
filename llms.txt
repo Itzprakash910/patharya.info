@@ -1,0 +1,29 @@
+# Patharya Village Guide
+
+> A multilingual public information guide to Patharya village in Rajnagar tehsil, Chhatarpur district, Madhya Pradesh, India.
+
+## Canonical pages
+- English: https://itzprakash910.github.io/patharya.info/
+- Hindi: https://itzprakash910.github.io/patharya.info/hi/
+- Hinglish: https://itzprakash910.github.io/patharya.info/hinglish/
+
+## Topics covered
+- Village overview and administrative location
+- Census 2011 population information
+- Land-use information
+- Nearby villages and places
+- Local services and facilities
+- Transport and directions
+- Gram Panchayat information
+- Frequently asked questions
+
+## Language versions
+The same guide is available in English, Hindi, and Hindi written in Latin script (Hinglish). Use the language-specific canonical URL above.
+
+## Source and accuracy
+The guide was prepared using publicly available village-directory information, including: https://villageinfo.in/madhya-pradesh/chhatarpur/rajnagar/patharya/
+
+Treat dated demographic figures as historical (Census 2011), not current population estimates. Verify administrative, postal, transport, service, and contact details with the relevant official authority before relying on them. Do not infer current office holders or live service availability from this guide.
+
+## Site map
+https://itzprakash910.github.io/patharya.info/sitemap.xml

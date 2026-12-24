@@ -6,8 +6,6 @@
     <xhtml:link rel="alternate" hreflang="hi-Latn" href="https://itzprakash910.github.io/patharya.info/hinglish/"/>
     <loc>https://itzprakash910.github.io/patharya.info/</loc>
     <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
     <xhtml:link rel="alternate" hreflang="en" href="https://itzprakash910.github.io/patharya.info/"/>
@@ -15,8 +13,6 @@
     <xhtml:link rel="alternate" hreflang="hi-Latn" href="https://itzprakash910.github.io/patharya.info/hinglish/"/>
     <loc>https://itzprakash910.github.io/patharya.info/hi/</loc>
     <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
   </url>
   <url>
     <xhtml:link rel="alternate" hreflang="en" href="https://itzprakash910.github.io/patharya.info/"/>
@@ -24,7 +20,5 @@
     <xhtml:link rel="alternate" hreflang="hi-Latn" href="https://itzprakash910.github.io/patharya.info/hinglish/"/>
     <loc>https://itzprakash910.github.io/patharya.info/hinglish/</loc>
     <lastmod>2026-12-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
   </url>
 </urlset>

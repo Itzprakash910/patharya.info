@@ -520,3 +520,8 @@ main pre, main code { white-space: pre-wrap; overflow-wrap: anywhere; }
   .creator-card { grid-column: 2; }
   .footer-socials { grid-column: 3; align-content: center; }
 }
+
+/* Verified village map coordinates */
+.map-location { display:flex; flex-wrap:wrap; gap:.45rem 1rem; align-items:center; margin:.5rem 0 1rem; color:var(--muted); font-size:.92rem; overflow-wrap:anywhere; }
+.map-actions { display:flex; flex-wrap:wrap; gap:.65rem; }
+.map-actions .btn { margin:0; }
