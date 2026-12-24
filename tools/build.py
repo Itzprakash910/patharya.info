@@ -25,9 +25,9 @@ MAP_SRC = 'https://www.google.com/maps?q=Patharya+Rajnagar+Chhatarpur+Madhya+Pra
 MAP_LINK = 'https://www.google.com/maps/search/?api=1&query=Patharya+Rajnagar+Chhatarpur+Madhya+Pradesh'
 
 LANGS = [
-    {'code': 'en', 'file': 'index.html', 'lang': 'en', 'hreflang': 'en', 'locale': 'en_IN', 'url': SITE, 'label': 'English'},
-    {'code': 'hi', 'file': 'hi/index.html', 'lang': 'hi', 'hreflang': 'hi', 'locale': 'hi_IN', 'url': SITE + 'hi/', 'label': 'हिंदी'},
-    {'code': 'hg', 'file': 'hinglish/index.html', 'lang': 'hi-Latn', 'hreflang': 'hi-Latn', 'locale': 'en_IN', 'url': SITE + 'hinglish/', 'label': 'Hinglish'},
+    {'code': 'en', 'file': 'index.html', 'lang': 'en', 'hreflang': 'en', 'locale': 'en_IN', 'url': SITE, 'label': 'English', 'short': 'EN'},
+    {'code': 'hi', 'file': 'hi/index.html', 'lang': 'hi', 'hreflang': 'hi', 'locale': 'hi_IN', 'url': SITE + 'hi/', 'label': 'हिंदी', 'short': 'हि'},
+    {'code': 'hg', 'file': 'hinglish/index.html', 'lang': 'hi-Latn', 'hreflang': 'hi-Latn', 'locale': 'en_IN', 'url': SITE + 'hinglish/', 'label': 'Hinglish', 'short': 'Hg'},
 ]
 IDX = {'en': 0, 'hi': 1, 'hg': 2}
 
@@ -228,6 +228,10 @@ T = {
     'connect': ("Connect", "जुड़ें", "Judein"),
     'websites': ("Websites", "वेबसाइट", "Websites"),
     'portfolio': ("Portfolio", "पोर्टफ़ोलियो", "Portfolio"),
+    'cta_nearby': ("See nearby villages", "आस-पास के गाँव देखें", "Aas-paas ke gaon dekhein"),
+    'cta_map': ("Get directions", "रास्ता देखें", "Rasta dekhein"),
+    'cta_panch': ("Panchayat contact", "पंचायत संपर्क", "Panchayat sampark"),
+    'quick_title': ("Quick guide", "त्वरित जानकारी", "Turant jaankari"),
     'top': ("Back to top", "ऊपर जाएँ", "Upar jaayein"),
 }
 
@@ -249,6 +253,10 @@ SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="tru
 <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4 3 11l7 2.5L12.5 21 21 4z"/><path d="M10 13.5 21 4"/></symbol>
 <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9S14.5 18.3 12 21c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></symbol>
 </svg>'''
 
 THEME_JS = ('<script>(function(){try{var d=document.documentElement,'
@@ -412,25 +420,85 @@ def page(lg):
   <script src="{pre}script.js" defer></script>
 </head>'''
 
-    # ----- controls -----
-    lang_opts = ''.join(
-        f'<option value="{rel(x["file"])}" data-code="{x["code"]}"'
-        f'{" selected" if x["code"] == code else ""}>{x["label"]}</option>' for x in LANGS)
-    lang_sel = (f'<div class="tool"><label for="lang-select">{t("tool_lang")}</label>'
-                f'<select id="lang-select">{lang_opts}</select></div>')
-    theme_opts = ''.join(f'<option value="{v}">{t(k)}</option>' for v, k in THEME_OPTS)
-    theme_sel = (f'<div class="tool"><label for="theme-select">{t("tool_theme")}</label>'
-                 f'<select id="theme-select">{theme_opts}</select></div>')
-    pal_opts = ''.join(f'<option value="{v}">{t(k)}</option>' for v, k in PAL_OPTS)
-    pal_sel = (f'<div class="tool"><label for="palette-select">{t("tool_color")}</label>'
-               f'<select id="palette-select">{pal_opts}</select></div>')
-    nav_html = ''.join(f'<a href="#{a}">{t(k)}</a>' for a, k in NAV)
+    # ----- header controls, hero and quick links -----
+    lang_links = ''
+    for x in LANGS:
+        cur_attr = ' aria-current="page"' if x["code"] == code else ''
+        lang_links += (f'<a class="seg-btn" href="{rel(x["file"])}" hreflang="{x["hreflang"]}" '
+                       f'lang="{x["lang"]}" data-code="{x["code"]}" aria-label="{x["label"]}" '
+                       f'title="{x["label"]}"{cur_attr}>'
+                       f'<span class="seg-long">{x["label"]}</span>'
+                       f'<span class="seg-short">{x["short"]}</span></a>')
 
-    # ----- hero -----
+    def theme_seg(cls):
+        btns = ''
+        for value, key, icon in [('auto', 'theme_auto', 'auto'), ('light', 'theme_light', 'sun'),
+                                 ('dark', 'theme_dark', 'moon')]:
+            btns += (f'<button class="seg-btn" type="button" data-theme-set="{value}" aria-pressed="false" '
+                     f'title="{t(key)}">{ic(icon)}<span class="seg-text">{t(key)}</span></button>')
+        return f'<div class="seg {cls}" role="group" aria-label="{t("tool_theme")}">{btns}</div>'
+
+    def pal_seg(cls):
+        swatch = {'neem': '#2e5b44', 'sarson': '#e0b12e', 'nadi': '#3d6878'}
+        btns = ''
+        for value, key in PAL_OPTS:
+            btns += (f'<button class="seg-btn" type="button" data-palette-set="{value}" aria-pressed="false" '
+                     f'title="{t(key)}"><span class="swatch" style="--sw:{swatch[value]}" aria-hidden="true"></span>'
+                     f'<span class="seg-text">{t(key)}</span></button>')
+        return f'<div class="seg {cls}" role="group" aria-label="{t("tool_color")}">{btns}</div>'
+
+    cycle = (f'<button class="theme-cycle" type="button" data-theme-cycle data-state="auto" '
+             f'aria-label="{t("tool_theme")}" title="{t("tool_theme")}">'
+             f'<span class="ti ti-auto">{ic("auto")}</span><span class="ti ti-light">{ic("sun")}</span>'
+             f'<span class="ti ti-dark">{ic("moon")}</span></button>')
+    desk = f'<div class="desk-tools">{theme_seg("")}{pal_seg("")}</div>'
+    drawer = f'<div class="drawer-tools">{theme_seg("seg-full")}{pal_seg("seg-full")}</div>'
+    nav_links = ''.join(f'<a href="#{a}">{t(k)}</a>' for a, k in NAV)
+    header_html = (
+        '<header class="site-header">\n'
+        '  <div class="wrap header-inner">\n'
+        f'    <a class="brand" href="#top">{t("brand")}</a>\n'
+        f'    <div class="lang-seg seg" role="group" aria-label="{t("tool_lang")}">{lang_links}</div>\n'
+        f'    {desk}\n'
+        f'    {cycle}\n'
+        f'    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">'
+        f'{ic("menu")}<span class="menu-label">{t("menu")}</span></button>\n'
+        '  </div>\n'
+        f'  <nav id="site-nav" class="site-nav" aria-label="{t("nav_label")}">\n'
+        f'    <div class="wrap nav-links">{nav_links}</div>\n'
+        f'    {drawer}\n'
+        '  </nav>\n'
+        '</header>')
+
     facts = [('pin', 'f_tehsil', t('v_rajnagar')), ('map', 'f_district', t('v_chhatarpur')),
              ('landmark', 'f_state', t('v_mp')), ('building', 'f_gp', t('v_bila')),
              ('mail', 'f_pin', '471625'), ('info', 'f_lgd', '457973')]
     facts_html = ''.join(f'<div><dt>{ic(i)}{t(k)}</dt><dd>{v}</dd></div>' for i, k, v in facts)
+    hero_html = (
+        f'  <section class="hero" aria-labelledby="hero-title">\n'
+        f'    <div class="wrap">\n'
+        f'      <h1 id="hero-title">{t("brand")}</h1>\n'
+        f'      <p class="hero-sub" lang="{lg["lang"]}">{t("hero_sub")}</p>\n'
+        f'      <p class="lede">{t("lede")}</p>\n'
+        f'      <div class="cta-row">\n'
+        f'        <a class="btn btn-primary" href="#nearby">{ic("map")}{t("cta_nearby")}</a>\n'
+        f'        <a class="btn btn-ghost" href="{MAP_LINK}" target="_blank" rel="noopener noreferrer">'
+        f'{ic("pin")}{t("cta_map")}</a>\n'
+        f'        <a class="btn btn-ghost" href="#panchayat">{ic("user")}{t("cta_panch")}</a>\n'
+        f'      </div>\n'
+        f'      <dl class="facts">{facts_html}</dl>\n'
+        f'    </div>\n'
+        f'  </section>')
+
+    tiles_items = [('population', 'users', 'n_population'), ('land', 'sprout', 'n_land'),
+                   ('nearby', 'map', 'n_nearby'), ('places', 'pin', 'n_places'),
+                   ('services', 'building', 'n_services'), ('reach', 'bus', 'n_reach'),
+                   ('panchayat', 'user', 'n_panchayat'), ('faq', 'info', 'n_faq')]
+    tiles = ''.join(f'<a class="tile" href="#{a}">{ic(i)}<span>{t(k)}</span></a>' for a, i, k in tiles_items)
+    quick_html = (f'<section class="quick" aria-labelledby="quick-title"><div class="wrap">'
+                  f'<h2 id="quick-title" class="quick-title">{t("quick_title")}</h2>'
+                  f'<nav class="tiles" aria-label="{t("quick_title")}">{tiles}</nav>'
+                  f'</div></section>')
 
     # ----- about -----
     about = (f'<p class="prose">{t("about1")}</p><p class="prose">{t("about2")}</p>'
@@ -533,27 +601,12 @@ def page(lg):
 {SPRITE}
 <a class="skip-link" href="#main">{t("skip")}</a>
 
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="#top">{t("brand")}</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">{t("menu")}</button>
-    <nav id="site-nav" class="site-nav" aria-label="{t("nav_label")}">{nav_html}</nav>
-  </div>
-  <div class="tools">
-    <div class="wrap tools-inner">{lang_sel}{theme_sel}{pal_sel}</div>
-  </div>
-</header>
+{header_html}
 
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <h1 id="hero-title">{t("brand")}</h1>
-      <p class="hero-sub" lang="{lg["lang"]}">{t("hero_sub")}</p>
-      <p class="lede">{t("lede")}</p>
-      <dl class="facts">{facts_html}</dl>
-    </div>
-  </section>
+{hero_html}
 
+{quick_html}
 {section("about", "info", t("h_about"), about)}
 {section("population", "users", t("h_population"), pop)}
 {section("land", "sprout", t("h_land"), land)}
