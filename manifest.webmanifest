@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Patharya Village Guide",
+  "short_name": "Patharya",
+  "description": "Patharya village guide: location, population, nearby villages, services, Panchayat details and contacts. Rajnagar tehsil, Chhatarpur district, Madhya Pradesh.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1f3d2e",
+  "theme_color": "#1f3d2e",
+  "categories": ["reference", "navigation", "education"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Nearby villages", "short_name": "Villages", "url": "./#nearby" },
+    { "name": "Panchayat", "short_name": "Panchayat", "url": "./#panchayat" },
+    { "name": "FAQ", "short_name": "FAQ", "url": "./#faq" }
+  ]
+}

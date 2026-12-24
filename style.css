@@ -369,44 +369,56 @@ tbody th { font-weight: 600; }
 }
 .contact-block p { margin: 0.25rem 0; }
 
-/* Footer details */
-.site-footer .ic { color: var(--mustard); margin-right: 0.5rem; }
-.footer-grid { display: grid; gap: 2rem; }
+/* Footer */
+.site-footer {
+  padding: 3rem 0 1.5rem;
+  background: var(--ink);
+  color: #cdd6cc;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.site-footer a { color: var(--on-dark); }
+.site-footer .ic {
+  width: 1.15em;
+  height: 1.15em;
+  margin-right: 0.6rem;
+  color: var(--mustard);
+}
+.footer-grid { display: grid; gap: 2.5rem; padding-bottom: 2rem; }
 .footer-title {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
   color: var(--on-dark);
 }
-.footer-about p { margin: 0 0 0.75rem; max-width: 60ch; }
-.footer-about .footer-title { margin-bottom: 0.5rem; }
-.created { color: var(--on-dark); }
+.footer-about p { margin: 0 0 0.9rem; max-width: 58ch; }
+.created strong { color: var(--on-dark); }
+.footer-links { display: grid; gap: 2rem; }
 .social { list-style: none; margin: 0; padding: 0; }
-.social li { margin: 0; }
 .social a {
   display: flex;
   align-items: center;
-  padding: 0.45rem 0;
-  color: var(--on-dark);
+  min-height: 2.75rem;
+  padding: 0.5rem 0;
   text-decoration: none;
-  border-bottom: 1px solid rgba(241, 238, 226, 0.18);
+  border-bottom: 1px solid rgba(241, 238, 226, 0.16);
 }
 .social a:hover,
 .social a:focus-visible { color: var(--mustard); }
 .footnote {
-  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
   padding-top: 1.25rem;
-  border-top: 1px solid rgba(241, 238, 226, 0.18);
+  border-top: 1px solid rgba(241, 238, 226, 0.16);
   font-size: 0.88rem;
 }
 .footnote p { margin: 0; }
-.footnote a { color: var(--on-dark); }
-@media (min-width: 760px) {
-  .footer-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 3rem; }
-}
-
-.footer-links { display: grid; gap: 1.5rem; }
-.updated { margin: 0.5rem 0 0; font-size: 0.9rem; }
 @media (min-width: 560px) {
-  .footer-links { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 760px) {
+  .footer-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3.5rem; }
 }

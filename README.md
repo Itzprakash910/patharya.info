@@ -28,3 +28,15 @@ Population, land use, distances and services are based on Census 2011 and public
 - `og-image.png` (1200 x 630): preview image used by WhatsApp, Facebook, Telegram, X and other link previews. Keep the file name, or update the `og:image` and `twitter:image` URLs in `index.html`.
 - `robots.txt` and `sitemap.xml`: help search engines find the page. If you publish under a different URL, update the URLs in `index.html`, `robots.txt` and `sitemap.xml`.
 - Footer social links (Instagram, GitHub, Telegram, Website) are at the bottom of `index.html`. Edit the `href` values there to change them.
+
+## PWA (install to home screen)
+
+- `manifest.webmanifest`: app name, colours, icons and shortcuts.
+- `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`: app icons for Android and Chrome.
+- `apple-touch-icon.png`, `favicon.svg`, `favicon-32.png`: browser tab and iPhone home screen icons.
+- `splash-1170x2532.png`, `splash-1284x2778.png`: iPhone splash screens. Android uses the manifest colours and icon.
+- `sw.js`: basic offline cache. After each update, change `CACHE_NAME` (for example to `patharya-v3`) so visitors get the new files.
+
+## Search
+
+Keyword ideas and Google Search Console regex filters are in `search-console-keywords.txt`, which is kept outside the website folder.
