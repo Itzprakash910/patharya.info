@@ -39,7 +39,7 @@ Population, land use, distances and services are based on Census 2011 and public
 
 ## Search
 
-Keyword ideas and Google Search Console regex filters are in `search-console-keywords.txt`, which is kept outside the website folder.
+The consolidated Google Search Console master regex, optional intent filters and keyword plan are in `docs/GSC-Master-Regex-Keywords.txt`. These are reporting filters and editorial ideas; do not paste them into page text as keyword stuffing.
 
 ## Languages, themes and mobile layout
 
